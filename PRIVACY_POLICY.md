@@ -5,9 +5,6 @@
 **Developer / data controller:** _<Vythera>_
 **Contact:** _<narzo9990@gmail.com>_
 
-> Fill in the placeholders above, host this page at a public HTTPS URL (see options at the bottom),
-> and paste that URL into Play Console → **Store listing** and **App content → Privacy policy**.
-
 Auralis is a floating lyrics overlay. It detects the music currently playing on your device and
 shows time‑synced lyrics in a small window on top of your other apps. This policy explains what
 data Auralis accesses, why, and who it is shared with.
@@ -84,8 +81,6 @@ On‑device data is stored in the app's private storage sandbox.
   Without it, Auralis cannot detect the playing track.
 - **Display over other apps** can be revoked in **Settings → Apps → Special access → Display over
   other apps**.
-- _<If you ship the analytics opt‑out toggle:>_ You can disable analytics in **Auralis → Settings →
-  Analytics**.
 
 ## 7. Children
 
@@ -99,14 +94,6 @@ We may update this policy from time to time. Material changes will be reflected 
 
 ## 9. Contact
 
-Questions about this policy or your data: **_<your-support-email@example.com>_**.
+Questions about this policy or your data: **_narzo9990@gmail.com_**.
 
 ---
-
-### How to host this (pick one, free)
-
-- **GitHub Pages:** put this file (as `index.md` or `privacy.md`) in a public repo, enable Pages, use
-  the resulting `https://<user>.github.io/...` URL.
-- **Google Sites / Notion / Carrd:** paste the text into a public page.
-- Any static host works — Google only requires a **publicly reachable, non‑editable HTTPS URL** that
-  is clearly about Auralis.
