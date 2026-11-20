@@ -125,7 +125,7 @@ h1{
 <h1>Privacy Policy</h1>
 
 <div class="meta">
-<p><strong>Effective Date:</strong> July 1, 2026</p>
+<p><strong>Effective Date:</strong> July 1, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> November 20, 2026</p>
 <p><strong>App:</strong> Auralis (<code>com.vythera.auralis</code>)</p>
 <p><strong>Developer:</strong> Vythera</p>
 <p><strong>Contact:</strong> <a href="mailto:narzo9990@gmail.com">narzo9990@gmail.com</a></p>
@@ -197,6 +197,52 @@ Firebase may generate an app instance identifier for analytics purposes.
 Auralis does <strong>not</strong> send song titles, artist names, or lyrics to Firebase Analytics.
 </p>
 
+<h3>d) Anonymous Device Count</h3>
+
+<p>
+So the developer can see how many phones use Auralis, the app sends a small check-in to the
+Vythera admin panel while Auralis is in use (the app is on screen or the overlay is showing):
+when use starts, every five minutes during it, and when it stops. A check-in contains:
+</p>
+
+<ul>
+<li>A SHA-256 hash of the Android ID and package name (the ID itself never leaves the phone)</li>
+<li>A random installation ID, and a random session ID with the session's length</li>
+<li>Phone maker and model, Android version and Auralis version</li>
+</ul>
+
+<p>
+The panel keeps the <strong>country</strong> of the connection, not the IP address, city or region.
+Check-ins never include song titles, artists, lyrics or notification content, and are never used to
+switch the app off.
+</p>
+
+<h3>e) Crash Logs (Stored on Your Device)</h3>
+
+<p>
+If Auralis crashes, it can save a crash log on your phone (in <strong>Downloads/Auralis</strong>, or in the
+app's own folder on Android 9 and older). The log contains the app and Android version, phone model,
+the technical error, and a list of recent app events (screens, overlay state, which player app was
+active, and whether lyrics were found). It contains <strong>no song titles, artists or lyrics</strong>.
+Crash logs are <strong>never sent automatically</strong>; you can choose to share one, and you can turn them
+off in <strong>Settings → Help &amp; support → Save crash logs</strong>.
+</p>
+
+<h3>f) Feedback and Bug Reports</h3>
+
+<p>
+"Send feedback" opens the Vythera feedback website in your browser. The website stores what you enter
+there (your name, email, message and any files you attach) so we can reply to you. Auralis adds its
+version, your phone model and Android version to the link; it sends nothing in the background.
+</p>
+
+<h3>g) Music Files (Optional)</h3>
+
+<p>
+If you allow access to music files, Auralis reads lyrics stored inside song files on your device
+(and matching <code>.lrc</code> files). These are used only on your phone.
+</p>
+
 <h2>2. Information We Do Not Collect</h2>
 
 <ul>
@@ -234,6 +280,15 @@ Analytics services:
 </ul>
 
 <p>
+Vythera services (run by the developer on Cloudflare):
+</p>
+
+<ul>
+<li>Vythera admin panel: receives the anonymous device count described in 1(d)</li>
+<li>Vythera feedback website: receives only what you choose to send, described in 1(f)</li>
+</ul>
+
+<p>
 Only the minimum information necessary is shared with these providers.
 </p>
 
@@ -253,7 +308,16 @@ Only the minimum information necessary is shared with these providers.
 </li>
 
 <li>
-Uninstalling Auralis removes all locally stored application data.
+<strong>Crash Logs:</strong> Up to ten recent logs are kept in Auralis's private storage; copies in
+Downloads/Auralis stay until you delete them.
+</li>
+
+<li>
+<strong>Device Count:</strong> Kept by the Vythera admin panel to count active phones.
+</li>
+
+<li>
+Uninstalling Auralis removes all locally stored application data (except crash logs you keep in Downloads).
 </li>
 
 </ul>
@@ -261,7 +325,8 @@ Uninstalling Auralis removes all locally stored application data.
 <h2>5. Data Security</h2>
 
 <p>
-All network requests are transmitted over encrypted HTTPS connections.
+Network requests are transmitted over encrypted HTTPS connections, except two KuGou lyrics lookup
+addresses that only work over plain HTTP; for those, the track title and artist travel unencrypted.
 Data stored on your device remains inside Android's private application storage.
 </p>
 
@@ -277,6 +342,11 @@ You may revoke Notification Access at any time from:<br>
 <li>
 You may revoke Display Over Other Apps permission from:<br>
 <strong>Settings → Apps → Special Access → Display Over Other Apps</strong>
+</li>
+
+<li>
+You may turn off crash logs in Auralis: <strong>Settings → Help &amp; support → Save crash logs</strong>,
+and delete saved logs from Downloads/Auralis.
 </li>
 
 </ul>
