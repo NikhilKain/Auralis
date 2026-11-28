@@ -1,6 +1,6 @@
 # Auralis — Privacy Policy
 
-**Last updated: 20 November 2026**
+**Last updated: 28 November 2026**
 
 This Privacy Policy explains how the Auralis app ("Auralis", "we", "us") handles
 information. Auralis is developed by Vythera.
@@ -162,3 +162,17 @@ updated" date above.
 Questions about privacy? Contact us at: **narzo9990@gmail.com**
 
 Developer: Vythera
+
+
+## Auralis Pro, purchases and the free trial
+
+Auralis Pro and tips are bought through Google Play, which handles the payment; Auralis and Vythera never
+see payment details. The 7-day trial is checked once with the Vythera admin panel using the same SHA-256
+hash of the Android ID and package name as the device count, so it can be used only once per phone. The
+panel stores that hash and the trial start date only.
+
+## Glass widget, lock screen lyrics and backups
+
+A photo picked for the glass widget becomes the home screen wallpaper, and a copy stays in the app's private
+storage. Lock screen lyrics are shown on the phone only. Lyrics backups are files you save yourself. None of
+these are sent anywhere. With Auralis Pro, lyrics are kept on the device until you clear them.
