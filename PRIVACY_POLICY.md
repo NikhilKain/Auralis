@@ -1,6 +1,6 @@
 # Auralis — Privacy Policy
 
-**Last updated: 28 November 2026**
+**Last updated: 3 December 2026**
 
 This Privacy Policy explains how the Auralis app ("Auralis", "we", "us") handles
 information. Auralis is developed by Vythera.
@@ -170,6 +170,14 @@ Auralis Pro and tips are bought through Google Play, which handles the payment; 
 see payment details. The 7-day trial is checked once with the Vythera admin panel using the same SHA-256
 hash of the Android ID and package name as the device count, so it can be used only once per phone. The
 panel stores that hash and the trial start date only.
+
+To confirm a Pro purchase is genuine, the app sends the Vythera admin panel the purchase token Google Play
+gives for that purchase, the product bought, the same device hash, and a Google Play Integrity result
+(Google's signed answer to whether this is the unmodified Auralis app from Google Play on a genuine Android
+device). The panel passes the token and the Integrity result to Google to check them, then sends the app a
+signed Pro pass for that device. It stores only a hash of the purchase token, the device hash and the date
+first seen, to limit how many phones one purchase can unlock. Google Play's signed receipt and the Pro pass
+are kept on your phone. A refunded purchase stops unlocking Pro.
 
 ## Glass widget, lock screen lyrics and backups
 

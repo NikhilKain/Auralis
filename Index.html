@@ -125,7 +125,7 @@ h1{
 <h1>Privacy Policy</h1>
 
 <div class="meta">
-<p><strong>Effective Date:</strong> July 1, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> November 28, 2026</p>
+<p><strong>Effective Date:</strong> July 1, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> December 3, 2026</p>
 <p><strong>App:</strong> Auralis (<code>com.vythera.auralis</code>)</p>
 <p><strong>Developer:</strong> Vythera</p>
 <p><strong>Contact:</strong> <a href="mailto:narzo9990@gmail.com">narzo9990@gmail.com</a></p>
@@ -247,8 +247,18 @@ If you allow access to music files, Auralis reads lyrics stored inside song file
 
 <p>
 Auralis Pro and the optional tips are bought through <strong>Google Play</strong>. Google handles the payment;
-Auralis and Vythera never see your card, bank or account details. The app only asks Google Play whether
-Pro has been bought, so it can switch Pro features on.
+Auralis and Vythera never see your card, bank or account details.
+</p>
+
+<p>
+To confirm a Pro purchase is genuine, the app sends the Vythera admin panel the <strong>purchase token</strong>
+Google Play gives for that purchase, the product bought, the same device hash described in 1(d), and a
+<strong>Google Play Integrity</strong> result (Google's signed answer to whether this is the unmodified
+Auralis app from Google Play on a genuine Android device). The panel passes the token and the Integrity
+result to Google to check them, then sends the app a signed Pro pass for that device. It stores only a
+hash of the purchase token, the device hash and the date first seen, to limit how many phones one purchase
+can unlock. Google Play's signed receipt for the purchase and the Pro pass are kept on your phone. A
+refunded purchase stops unlocking Pro.
 </p>
 
 <p>
@@ -308,7 +318,7 @@ Vythera services (run by the developer on Cloudflare):
 </p>
 
 <ul>
-<li>Vythera admin panel: receives the anonymous device count described in 1(d) and the trial check in 1(h)</li>
+<li>Vythera admin panel: receives the anonymous device count described in 1(d), and the trial check and purchase check in 1(h)</li>
 <li>Vythera feedback website: receives only what you choose to send, described in 1(f)</li>
 </ul>
 
