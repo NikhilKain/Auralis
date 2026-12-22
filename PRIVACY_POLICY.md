@@ -1,6 +1,6 @@
 # Auralis — Privacy Policy
 
-**Last updated: 3 December 2026**
+**Last updated: 22 December 2026**
 
 This Privacy Policy explains how the Auralis app ("Auralis", "we", "us") handles
 information. Auralis is developed by Vythera.
@@ -20,14 +20,17 @@ By using Auralis you agree to this policy.
   usage statistics so we can improve the app. These events contain **no lyrics,
   no song names, and no personal information**.
 - Auralis reports an **anonymous device count** (a scrambled device ID, phone model,
-  Android and app version, country) to the developer's admin panel. It never includes
+  Android and app version, country) to the developer's own server. It never includes
   songs, artists, lyrics or notifications.
 - **Crash logs** (optional, on by default) are saved only **on your phone**; nothing is
   sent unless you choose to share one.
-- **Feedback** you send goes through the Vythera feedback website, which stores what
-  you enter so we can reply.
+- **Feedback** you choose to send from the app is stored on the developer's server so
+  we can read it and reply.
+- **Translation** (optional, Pro) happens **on your phone**; lyrics are not sent away
+  to be translated.
 - Auralis does **not** require an account, does **not** collect your name, email,
-  contacts, location, photos, or files, and does **not** sell your data.
+  contacts, location, photos, or files (unless you put them in feedback yourself), and
+  does **not** sell your data.
 
 ---
 
@@ -47,7 +50,8 @@ emails, etc.).
 
 ### b) Internet access
 Auralis sends the **song title and artist** to third-party lyrics providers
-(such as LrcLib, NetEase and KuGou) to fetch the matching lyrics. Most requests are encrypted
+(such as LrcLib, NetEase and KuGou) to fetch the matching lyrics. If you search for lyrics yourself ("Wrong lyrics?"), the words you type
+are sent to the same providers. Most requests are encrypted
 (HTTPS); two KuGou lookup addresses only work over plain HTTP, so for those the song
 title and artist travel unencrypted.
 Fetched lyrics are cached **locally on your device** to reduce network use.
@@ -64,13 +68,13 @@ identifier and standard device/technical information (device model, OS version,
 country/region). These events are **content-free** — they never include lyrics,
 song titles, artists, or any personal identifier.
 
-### e) Anonymous device count (admin panel)
+### e) Anonymous device count
 So the developer can see how many phones use Auralis, the app sends a small
 check-in when Auralis is in use (the app on screen or the overlay showing): when it
 starts, every five minutes while in use, and when it stops. It contains a **SHA-256
 hash** of the Android ID and package name (the ID itself never leaves the phone), a
 random installation ID and session ID with the session's length, the phone's maker and
-model, Android version and Auralis version. The panel keeps the **country** of the
+model, Android version and Auralis version. The server keeps the **country** of the
 connection, not the IP address, city or region. It never includes songs, artists,
 lyrics or notification content, and it is never used to switch the app off.
 
@@ -83,21 +87,32 @@ overlay state, which player app was active, whether lyrics were found). It conta
 share one yourself, and you can turn crash logs off in Settings → Help & support.
 
 ### g) Feedback and bug reports
-"Send feedback" opens the Vythera feedback website in your browser. The website
-stores what you enter there (your name, email, message and any files you attach) so
-we can reply. Auralis adds its version, your phone model and Android version to the
-link; it sends nothing in the background.
+"Send feedback" is a form inside Auralis. When you press Send, the server stores what
+you entered (title, message, your email if you gave one, and any files you attached,
+such as screenshots or a crash log) together with the Auralis version, your phone model,
+the Android version and the country of the connection. Nothing is sent before you press Send.
 
 ### h) Music files (optional)
 If you allow access to music files, Auralis reads lyrics stored inside the song
 files on your device (and matching .lrc files). These are used only on your phone.
 
+### i) Lyrics translation (optional, Auralis Pro)
+Translation uses Google ML Kit, which runs **on your phone**: the lyrics are not sent to
+a server to be translated. The first time a language is needed, its language file (about
+30 MB) is downloaded from Google. ML Kit may send Google technical information about how
+it is working (such as device model, app version, performance and errors), but not the
+text. See https://developers.google.com/ml-kit/android-data-disclosure
+
+### j) Update check
+About once a day Auralis asks Google Play, on your phone, whether a newer version is out
+and tells you if there is one. Nothing is sent to us.
+
 ---
 
 ## 2. Information we do NOT collect
 
-Auralis does not collect or process: your name, email address, phone number,
-contacts, precise or coarse location, photos, videos, personal files, health
+Except for what you choose to type or attach in feedback (1(g)), Auralis does not
+collect or process: your name, email address, phone number, contacts, precise or coarse location, photos, videos, personal files, health
 data, financial data, or the contents of any non-media notification.
 
 ---
@@ -114,10 +129,12 @@ data to anyone.
 
 - **Lyrics providers** (e.g. LrcLib): receive only the song title and artist to
   return lyrics.
-- **Vythera admin panel** (Cloudflare): receives the anonymous device count
-  described in 1(e).
-- **Vythera feedback website** (Cloudflare): receives what you choose to send in
-  feedback, described in 1(g).
+- **The developer's server**, hosted by **Supabase** (in India), receives the anonymous
+  device count described in 1(e), what you choose to send in feedback described in 1(g),
+  and the trial and purchase checks described below. Until 22 December 2026 this was
+  hosted by Cloudflare. Older versions of Auralis still send to the Cloudflare address,
+  which passes it on to Supabase.
+- **Google ML Kit**: technical information about translation, described in 1(i).
 - **Google Firebase (Analytics)**: processes anonymous usage data as our
   analytics processor. See Google's Privacy Policy: https://policies.google.com/privacy
 
@@ -167,14 +184,14 @@ Developer: Vythera
 ## Auralis Pro, purchases and the free trial
 
 Auralis Pro and tips are bought through Google Play, which handles the payment; Auralis and Vythera never
-see payment details. The 7-day trial is checked once with the Vythera admin panel using the same SHA-256
+see payment details. The 7-day trial is checked once with the developer's server using the same SHA-256
 hash of the Android ID and package name as the device count, so it can be used only once per phone. The
-panel stores that hash and the trial start date only.
+server stores that hash and the trial start date only.
 
-To confirm a Pro purchase is genuine, the app sends the Vythera admin panel the purchase token Google Play
+To confirm a Pro purchase is genuine, the app sends the developer's server the purchase token Google Play
 gives for that purchase, the product bought, the same device hash, and a Google Play Integrity result
 (Google's signed answer to whether this is the unmodified Auralis app from Google Play on a genuine Android
-device). The panel passes the token and the Integrity result to Google to check them, then sends the app a
+device). The server passes the token and the Integrity result to Google to check them, then sends the app a
 signed Pro pass for that device. It stores only a hash of the purchase token, the device hash and the date
 first seen, to limit how many phones one purchase can unlock. Google Play's signed receipt and the Pro pass
 are kept on your phone. A refunded purchase stops unlocking Pro.
@@ -182,5 +199,5 @@ are kept on your phone. A refunded purchase stops unlocking Pro.
 ## Glass widget, lock screen lyrics and backups
 
 A photo picked for the glass widget becomes the home screen wallpaper, and a copy stays in the app's private
-storage. Lock screen lyrics are shown on the phone only. Lyrics backups are files you save yourself. None of
+storage. Lock screen lyrics are shown on the phone only. Backups (settings and saved lyrics) are files you save yourself. None of
 these are sent anywhere. With Auralis Pro, lyrics are kept on the device until you clear them.
