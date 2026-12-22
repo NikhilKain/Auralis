@@ -125,7 +125,7 @@ h1{
 <h1>Privacy Policy</h1>
 
 <div class="meta">
-<p><strong>Effective Date:</strong> July 1, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> December 3, 2026</p>
+<p><strong>Effective Date:</strong> July 1, 2026 &nbsp;·&nbsp; <strong>Last updated:</strong> December 22, 2026</p>
 <p><strong>App:</strong> Auralis (<code>com.vythera.auralis</code>)</p>
 <p><strong>Developer:</strong> Vythera</p>
 <p><strong>Contact:</strong> <a href="mailto:narzo9990@gmail.com">narzo9990@gmail.com</a></p>
@@ -176,6 +176,10 @@ To retrieve lyrics, Auralis sends the following information to third-party lyric
 </ul>
 
 <p>
+If you search for lyrics yourself ("Wrong lyrics?"), the words you type are sent to the same providers.
+</p>
+
+<p>
 No account information, contact information, or device-identifying information is attached to these requests.
 </p>
 
@@ -201,7 +205,7 @@ Auralis does <strong>not</strong> send song titles, artist names, or lyrics to F
 
 <p>
 So the developer can see how many phones use Auralis, the app sends a small check-in to the
-Vythera admin panel while Auralis is in use (the app is on screen or the overlay is showing):
+developer's server while Auralis is in use (the app is on screen or the overlay is showing):
 when use starts, every five minutes during it, and when it stops. A check-in contains:
 </p>
 
@@ -212,7 +216,7 @@ when use starts, every five minutes during it, and when it stops. A check-in con
 </ul>
 
 <p>
-The panel keeps the <strong>country</strong> of the connection, not the IP address, city or region.
+The server keeps the <strong>country</strong> of the connection, not the IP address, city or region.
 Check-ins never include song titles, artists, lyrics or notification content, and are never used to
 switch the app off.
 </p>
@@ -231,9 +235,11 @@ off in <strong>Settings → Help &amp; support → Save crash logs</strong>.
 <h3>f) Feedback and Bug Reports</h3>
 
 <p>
-"Send feedback" opens the Vythera feedback website in your browser. The website stores what you enter
-there (your name, email, message and any files you attach) so we can reply to you. Auralis adds its
-version, your phone model and Android version to the link; it sends nothing in the background.
+"Send feedback" is a form inside Auralis. When you press Send, the developer's server stores what you
+entered (title, message, your email if you gave one, and any files you attached, such as screenshots or a
+crash log) together with the Auralis version, your phone model, the Android version and the country of the
+connection, so we can read it and reply. Nothing is sent before you press Send. In versions before 1.2.0
+it opens the Vythera feedback website in your browser instead, which also asks for your name.
 </p>
 
 <h3>g) Music Files (Optional)</h3>
@@ -251,10 +257,10 @@ Auralis and Vythera never see your card, bank or account details.
 </p>
 
 <p>
-To confirm a Pro purchase is genuine, the app sends the Vythera admin panel the <strong>purchase token</strong>
+To confirm a Pro purchase is genuine, the app sends the developer's server the <strong>purchase token</strong>
 Google Play gives for that purchase, the product bought, the same device hash described in 1(d), and a
 <strong>Google Play Integrity</strong> result (Google's signed answer to whether this is the unmodified
-Auralis app from Google Play on a genuine Android device). The panel passes the token and the Integrity
+Auralis app from Google Play on a genuine Android device). The server passes the token and the Integrity
 result to Google to check them, then sends the app a signed Pro pass for that device. It stores only a
 hash of the purchase token, the device hash and the date first seen, to limit how many phones one purchase
 can unlock. Google Play's signed receipt for the purchase and the Pro pass are kept on your phone. A
@@ -262,9 +268,9 @@ refunded purchase stops unlocking Pro.
 </p>
 
 <p>
-The 7-day free trial is checked once with the Vythera admin panel so that it can only be used once per
+The 7-day free trial is checked once with the developer's server so that it can only be used once per
 phone. The app sends the same <strong>SHA-256 hash of the Android ID and package name</strong> described in
-1(d) (the ID itself never leaves the phone); the panel stores that hash with the date the trial started,
+1(d) (the ID itself never leaves the phone); the server stores that hash with the date the trial started,
 and nothing else.
 </p>
 
@@ -273,10 +279,31 @@ and nothing else.
 <p>
 If you turn on the glass widget, the photo you pick is set as your home screen wallpaper and a copy is
 kept in the app's private storage to draw the widget. Lyrics on the lock screen are shown on your phone
-only. A lyrics backup is a file you choose to save and keep yourself. None of these are sent anywhere.
+only. A backup (settings and saved lyrics) is a file you choose to save and keep yourself. None of these are sent anywhere.
+</p>
+
+<h3>j) Lyrics Translation (Optional, Auralis Pro)</h3>
+
+<p>
+Translation uses Google ML Kit, which runs <strong>on your phone</strong>: the lyrics are not sent to a server
+to be translated. The first time a language is needed, its language file (about 30 MB) is downloaded from
+Google. ML Kit may send Google technical information about how it is working (such as device model, app
+version, performance and errors), but not the text. See
+<a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.
+</p>
+
+<h3>k) Update Check</h3>
+
+<p>
+About once a day Auralis asks Google Play, on your phone, whether a newer version is out and tells you if
+there is one. Nothing is sent to us.
 </p>
 
 <h2>2. Information We Do Not Collect</h2>
+
+<p>
+Except for what you choose to type or attach in feedback, described in 1(f):
+</p>
 
 <ul>
 <li>No user accounts or sign-in</li>
@@ -314,13 +341,22 @@ Analytics services:
 </ul>
 
 <p>
-Vythera services (run by the developer on Cloudflare):
+Translation (optional): Google ML Kit, described in 1(j).
+</p>
+
+<p>
+The developer's server, hosted by <a href="https://supabase.com/privacy">Supabase</a> (in India), receives:
 </p>
 
 <ul>
-<li>Vythera admin panel: receives the anonymous device count described in 1(d), and the trial check and purchase check in 1(h)</li>
-<li>Vythera feedback website: receives only what you choose to send, described in 1(f)</li>
+<li>The anonymous device count described in 1(d), and the trial check and purchase check in 1(h)</li>
+<li>What you choose to send as feedback, described in 1(f)</li>
 </ul>
+
+<p>
+Until 22 December 2026 this was hosted by Cloudflare. Older versions of Auralis and the feedback website still
+send to the Cloudflare address, which passes it on to Supabase.
+</p>
 
 <p>
 Only the minimum information necessary is shared with these providers.
@@ -347,7 +383,11 @@ Downloads/Auralis stay until you delete them.
 </li>
 
 <li>
-<strong>Device Count:</strong> Kept by the Vythera admin panel to count active phones.
+<strong>Feedback:</strong> Kept on the developer's server until we have dealt with it and removed it.
+</li>
+
+<li>
+<strong>Device Count:</strong> Kept on the developer's server to count active phones.
 </li>
 
 <li>
